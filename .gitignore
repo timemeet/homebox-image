@@ -1,0 +1,23 @@
+# 本地私密隔离区
+.local/
+.workbuddy/
+.claude/
+MEMORY.md
+
+# 密钥/证书/签名材料
+*.p8
+*.p12
+*.cer
+*.key
+*.jks
+*.mobileprovision
+
+# 二进制与构建产物
+*.apk
+*.img
+*.idsig
+._*
+.DS_Store
+build/
+out/
+downloads/
