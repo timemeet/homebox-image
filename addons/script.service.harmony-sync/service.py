@@ -18,8 +18,8 @@ import xbmcvfs
 
 ADDON_ID = 'script.service.harmony-sync'
 BASE = 'http://MEDIA_SERVER_HOST:8099/scanner'
-DB_PATH = xbmc.translatePath('special://profile/Database/MyVideos131.db')
-STATE_PATH = xbmc.translatePath('special://profile/addon_data/%s/state.json' % ADDON_ID)
+DB_PATH = xbmcvfs.translatePath('special://profile/Database/MyVideos131.db')
+STATE_PATH = xbmcvfs.translatePath('special://profile/addon_data/%s/state.json' % ADDON_ID)
 MOVIES_DIR = '/sdcard/HarmonyMovies'
 TV_DIR = '/sdcard/HarmonyTV'
 POLL_SEC = 300
