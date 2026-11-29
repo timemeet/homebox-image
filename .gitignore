@@ -21,3 +21,4 @@ MEMORY.md
 build/
 out/
 downloads/
+build-output/*.bin
