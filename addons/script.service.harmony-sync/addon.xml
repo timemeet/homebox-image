@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.service.harmony-sync" name="Harmony Library Sync" version="1.0.0" provider-name="homebox">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1"/>
+    <import addon="script.module.requests" version="2.27.1"/>
+  </requires>
+  <extension point="xbmc.service" library="service.py" start="startup"/>
+  <extension point="xbmc.addon.script" library="service.py"/>
+  <platform>all</platform>
+  <reuselanguageinvoker>false</reuselanguageinvoker>
+  <summary>Sync ratings and media library from Harmony media server</summary>
+  <description>Periodically pulls douban/imdb/tmdb ratings and incremental strm entries from the home media server, writes them into the Kodi library and triggers scans.</description>
+</addon>

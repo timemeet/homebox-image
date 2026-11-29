@@ -1,0 +1,11 @@
+msgid ""
+msgstr ""
+
+msgid "30001"
+msgstr "Harmony Library Sync"
+
+msgid "30002"
+msgstr "Sync ratings and library from home media server"
+
+msgid "30003"
+msgstr "Server address"

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<settings>
+    <setting id="server.base" type="string" label="30003" default="http://MEDIA_SERVER_HOST:8099/scanner"/>
+    <setting id="poll.seconds" type="number" label="30004" default="300"/>
+</settings>

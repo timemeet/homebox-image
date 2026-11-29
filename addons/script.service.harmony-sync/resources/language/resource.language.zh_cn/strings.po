@@ -1,0 +1,11 @@
+msgid ""
+msgstr ""
+
+msgid "30001"
+msgstr "Harmony 媒体库同步"
+
+msgid "30002"
+msgstr "从家庭媒体服务器同步评分与片库"
+
+msgid "30003"
+msgstr "服务器地址"
