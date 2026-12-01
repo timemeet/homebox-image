@@ -8,7 +8,8 @@ Android 机顶盒定制固件工程：精简、开机直进 Kodi、内网媒体�
 - **精简系统**：移除运营商推广与遥测组件
 - **开机直进 Kodi**：HarmonyHome 启动器（HOME category，含系统设置逃生口）
 - **投屏接收**：AirPlay / DLNA / Miracast（预装 MiracastReceiver）
-- **内网媒体库**：配合自建媒体服务（HTTP + Range 支持），strm 虚拟媒体库
+- **内网媒体库**：可选配合自建媒体服务（HTTP + Range 支持），strm 虚拟媒体库；未配置时纯本地 Kodi 也能正常使用
+- **评分同步**：`script.service.harmony-sync` 插件定期从媒体服务同步评分与片单，地址在 Kodi 插件设置中填写
 - **工具链**：`tools-repo/` 固件分区解析 / sparse 转换 / 镜像组装，均可独立使用
 
 ## 结构
@@ -17,9 +18,20 @@ Android 机顶盒定制固件工程：精简、开机直进 Kodi、内网媒体�
 tools-repo/      固件工具链 (extract / repack-sparse / repack-bin)
 harmony-home/    HOME 启动器源码 (Java)
 kodi-launcher/   早期启动器原型
+addons/          Kodi 插件 (媒体库同步)
 third-party/     第三方 APK 下载清单与校验 (仓库不分发二进制)
 keys/            AOSP 公开 platform test-key
 ```
+
+## 媒体服务配置（可选）
+
+固件开箱即可作为独立 Kodi 媒体中心使用。若你有自建媒体服务并希望同步评分/片单：
+
+1. Kodi → 插件 → 我的插件 → Harmony Library Sync → 设置
+2. 填写「服务器地址」（即扫描服务根 URL，例如 `http://<your-host>:8099/scanner`）
+3. 按需调整轮询间隔；留空服务器地址即为纯本地模式，不发起任何网络请求
+
+服务接口约定见 `addons/script.service.harmony-sync/service.py` 头部注释。
 
 ## 快速开始
 

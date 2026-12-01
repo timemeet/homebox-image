@@ -47,7 +47,7 @@
 - `tools-repo/`（extract.py / repack-sparse.py / repack-bin.py）：纯 Python 固件解包/重打包工具，MIT（本项目 LICENSE）。
 - `harmony-home/`：自研 HOME 启动器（Java，Android SDK 构建），MIT。
 - `kodi-launcher/`：早期启动器原型，MIT。
-- `（内部设计文档不随仓库分发）。
+- `addons/script.service.harmony-sync/`：自研 Kodi 媒体库同步插件（评分同步 + strm 管理），MIT。
 
 ## 合规说明
 
@@ -60,5 +60,3 @@
 - MiracastReceiver v1.2.17 预装至 `system/priv-app/MiracastReceiver/`（上游 GPL 系许可证,
   固件镜像再分发时需保证源码可得性——上游源码归档: 上游 Releases 的
   `uxplay-native-source-v1.2.17.tar.gz` 与仓库 tag v1.2.17）。
-- 
-- 
