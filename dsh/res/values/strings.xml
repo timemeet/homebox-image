@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Harmony DSH</string>
+    <string name="dsh_a11y_desc">Harmony DSH 智能操作执行服务：把 AI 对话指令转换为电视界面上的实际操作（点击、输入、导航）。仅在本机执行用户明确下达的任务。</string>
+</resources>

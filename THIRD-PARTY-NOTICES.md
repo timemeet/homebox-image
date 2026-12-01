@@ -48,6 +48,9 @@
 - `harmony-home/`：自研 HOME 启动器（Java，Android SDK 构建），MIT。
 - `kodi-launcher/`：早期启动器原型，MIT。
 - `addons/script.service.harmony-sync/`：自研 Kodi 媒体库同步插件（评分同步 + strm 管理），MIT。
+- `dsh/`：自研电视端 AI 助手（Android 源码 + 构建脚本），MIT。
+- `dsh/assets/harness.js`：Harness 框架内核构建产物（v0.1.0-rc.5），版权归 EyeMouthMind，
+  MIT 许可（<https://github.com/> 上游 EyeMouMind 项目），本仓库仅随 dsh APK 分发。
 
 ## 合规说明
 
