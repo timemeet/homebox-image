@@ -8,4 +8,10 @@ msgid "30002"
 msgstr "从家庭媒体服务器同步评分与片库"
 
 msgid "30003"
-msgstr "服务器地址"
+msgstr "服务器地址（留空则仅使用本地媒体库）"
+
+msgid "30004"
+msgstr "轮询间隔（秒）"
+
+msgid "30005"
+msgstr "启动时扫描本地视频库"

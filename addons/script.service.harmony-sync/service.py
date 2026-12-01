@@ -13,16 +13,33 @@ import sqlite3
 import time
 
 import xbmc
+import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
 ADDON_ID = 'script.service.harmony-sync'
-BASE = 'http://MEDIA_SERVER_HOST:8099/scanner'
+_ADDON = xbmcaddon.Addon(ADDON_ID)
+
+
+def _setting(key, default):
+    try:
+        v = _ADDON.getSetting(key)
+        return v if v else default
+    except Exception:
+        return default
+
+
+# 服务器地址完全由用户在 Kodi 设置中填写；留空 = 纯本地 Kodi 模式（不发起网络请求）
+BASE = _setting('server.base', '').rstrip('/')
 DB_PATH = xbmcvfs.translatePath('special://profile/Database/MyVideos131.db')
 STATE_PATH = xbmcvfs.translatePath('special://profile/addon_data/%s/state.json' % ADDON_ID)
 MOVIES_DIR = '/sdcard/HarmonyMovies'
 TV_DIR = '/sdcard/HarmonyTV'
-POLL_SEC = 300
+try:
+    POLL_SEC = max(30, int(_setting('poll.seconds', '300')))
+except ValueError:
+    POLL_SEC = 300
+LOCAL_SCAN = _setting('local.scan', 'true').lower() in ('true', '1', 'yes')
 
 DIALOG = xbmcgui.Dialog()
 
@@ -138,20 +155,25 @@ def trigger_scan():
 def run():
     monitor = xbmc.Monitor()
     state = load_state()
-    log('service started, db=%s' % DB_PATH)
+    log('service started, db=%s, server=%s' % (
+        DB_PATH, BASE if BASE else 'local-only'))
+    if not BASE and LOCAL_SCAN:
+        # 纯本地模式：无媒体服务器时仍扫描已有片库一次，保证刷机后可用
+        trigger_scan()
     while not monitor.abortRequested():
-        try:
-            rat = http_json('/ratings.json')
-            applied = apply_ratings(rat, state)
-            pend = http_json('/pending.json')
-            deployed = apply_pending(pend, state)
-            if deployed:
-                trigger_scan()
-            if applied or deployed:
-                log('applied %d ratings, deployed %d strm' % (applied, deployed))
-            save_state(state)
-        except Exception as e:
-            log('cycle error: %s' % e)
+        if BASE:
+            try:
+                rat = http_json('/ratings.json')
+                applied = apply_ratings(rat, state)
+                pend = http_json('/pending.json')
+                deployed = apply_pending(pend, state)
+                if deployed:
+                    trigger_scan()
+                if applied or deployed:
+                    log('applied %d ratings, deployed %d strm' % (applied, deployed))
+                save_state(state)
+            except Exception as e:
+                log('cycle error: %s' % e)
         if monitor.waitForAbort(POLL_SEC):
             break
     log('service stopped')

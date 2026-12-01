@@ -8,4 +8,10 @@ msgid "30002"
 msgstr "Sync ratings and library from home media server"
 
 msgid "30003"
-msgstr "Server address"
+msgstr "Server address (leave empty for local-only mode)"
+
+msgid "30004"
+msgstr "Poll interval (seconds)"
+
+msgid "30005"
+msgstr "Scan local video library on startup"

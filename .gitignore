@@ -18,6 +18,9 @@ MEMORY.md
 *.idsig
 ._*
 .DS_Store
+__pycache__/
+*.pyc
+*.pyo
 build/
 out/
 downloads/
